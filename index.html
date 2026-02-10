@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Mohini ❤️ Forever With Me</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body{
+ margin:0;
+ font-family:'Segoe UI',sans-serif;
+ background:radial-gradient(circle,#000,#2c003e,#ff0066);
+ color:#fff;
+ overflow:hidden;
+ text-align:center;
+}
+.page{display:none;padding:20px;}
+.active{display:block;}
+
+h1,h2{
+ animation:glow 2s infinite;
+}
+@keyframes glow{
+ 0%{text-shadow:0 0 10px hotpink;}
+ 50%{text-shadow:0 0 35px gold;}
+ 100%{text-shadow:0 0 10px hotpink;}
+}
+
+.btn{
+ padding:14px 30px;
+ border:none;
+ border-radius:40px;
+ background:gold;
+ color:#000;
+ font-size:20px;
+ font-weight:bold;
+ cursor:pointer;
+ margin:12px;
+}
+
+.teddy{font-size:120px;animation:bounce 2s infinite;}
+@keyframes bounce{
+ 0%,100%{transform:translateY(0);}
+ 50%{transform:translateY(-30px);}
+}
+
+.heart,.fire{
+ position:fixed;
+ top:-10px;
+ font-size:26px;
+ animation:fall linear forwards;
+}
+@keyframes fall{
+ to{transform:translateY(110vh);opacity:0;}
+}
+
+#noBtn{position:absolute;}
+
+.ring{font-size:110px;animation:pulse 1.5s infinite;}
+@keyframes pulse{
+ 0%{transform:scale(1);}
+ 50%{transform:scale(1.25);}
+ 100%{transform:scale(1);}
+}
+
+.secret{
+ background:rgba(255,255,255,0.15);
+ padding:18px;
+ border-radius:25px;
+ margin:20px;
+ font-size:20px;
+}
+
+.slide img{
+ width:200px;
+ height:200px;
+ object-fit:cover;
+ border-radius:20px;
+ box-shadow:0 0 20px pink;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div class="page active" id="p1">
+<h1>Happy Teddy Day Mohini 🧸❤️</h1>
+<div class="teddy">🧸</div>
+<p>Tum meri duniya ho Mohini 🤗</p>
+<button class="btn" onclick="next('p2')">Start 💖</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="p2">
+<h2>Dil Se 💌</h2>
+<div class="secret">
+Mohini, tumhari ek smile meri zindagi badal deti hai ✨
+</div>
+<button class="btn" onclick="next('p3')">Secret 🤫</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="p3">
+<h2>🤫 Secret Message</h2>
+<div class="secret">
+Main tumse sirf pyaar nahi karta…  
+main tumhe **apni future** maanta hoon ❤️
+</div>
+<button class="btn" onclick="next('p4')">Proposal 💍</button>
+</div>
+
+<!-- PROPOSAL -->
+<div class="page" id="p4">
+<div class="ring">💍</div>
+<h1>Mohini ❤️</h1>
+<h2>Will You Be Mine Forever?</h2>
+<button class="btn" onclick="yesProposal()">YES 😭❤️</button>
+<button class="btn" id="noBtn" onmouseover="moveNo()">Shy No 🙈</button>
+</div>
+
+<!-- YES -->
+<div class="page" id="p5">
+<h1>💖 SHE SAID YES 💖</h1>
+<p>Mohini = Meri Zindagi 💍</p>
+<button class="btn" onclick="next('p6')">Wedding Dream 👰</button>
+</div>
+
+<!-- WEDDING DREAM -->
+<div class="page" id="p6">
+<h2>👰🤵 Wedding Dream</h2>
+<div class="secret">
+Ek din tum dulhan banogi Mohini ❤️  
+Aur main tumhara haath thaam kar chalunga 💍
+</div>
+<button class="btn" onclick="next('p7')">Memories 📸</button>
+</div>
+
+<!-- SLIDESHOW -->
+<div class="page" id="p7">
+<h2>Our Memories 💞</h2>
+<div class="slide">
+<img id="slideImg" src="photos/m1.jpg">
+</div>
+<p id="cap">Mohini ❤️</p>
+<button class="btn" onclick="share()">Share on WhatsApp 📱</button>
+</div>
+
+<audio autoplay loop>
+<source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3">
+</audio>
+
+<script>
+let slides=["photos/m1.jpg","photos/m2.jpg","photos/m3.jpg","photos/m4.jpg"];
+let caps=[
+"Tu meri aadat hai ❤️",
+"Tere bina sab adhoora 💞",
+"Mera future tu ho 💍",
+"Forever Mohini 😘"
+];
+let i=0;
+
+setInterval(()=>{
+ if(document.getElementById("p7").classList.contains("active")){
+  i=(i+1)%slides.length;
+  slideImg.src=slides[i];
+  cap.innerText=caps[i];
+ }
+},2000);
+
+function next(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+}
+
+function moveNo(){
+ let b=document.getElementById("noBtn");
+ b.style.left=Math.random()*80+"vw";
+ b.style.top=Math.random()*80+"vh";
+}
+
+function yesProposal(){
+ next('p5');
+ setInterval(hearts,90);
+ setInterval(fireworks,60);
+}
+
+function hearts(){
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML="❤️";
+ h.style.left=Math.random()*100+"vw";
+ h.style.animationDuration=(Math.random()*3+2)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),5000);
+}
+
+function fireworks(){
+ let f=document.createElement("div");
+ f.className="fire";
+ f.innerHTML="🎆";
+ f.style.left=Math.random()*100+"vw";
+ f.style.fontSize=(Math.random()*40+20)+"px";
+ f.style.animationDuration=(Math.random()*2+1)+"s";
+ document.body.appendChild(f);
+ setTimeout(()=>f.remove(),4000);
+}
+
+function share(){
+ window.open("https://wa.me/?text=Mohini ❤️ ye website sirf tumhare liye banayi hai 💍🧸");
+}
+</script>
+
+</body>
+</html>
